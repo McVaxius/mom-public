@@ -33,6 +33,11 @@ foreach (var track in new[] { "release", "stg", "dev", "api99", null })
 }
 Console.WriteLine($"PASS: {checks} source-linked local-development compatibility checks.");
 #else
+Check(Host.AllowsReleaseTrack(null, chineseRuntime: true)
+    && Host.AllowsReleaseTrack("<unknown>", chineseRuntime: true)
+    && !Host.AllowsReleaseTrack(null, chineseRuntime: false)
+    && !Host.AllowsReleaseTrack("stg", chineseRuntime: true),
+    "Unreported tracks on CN hosts are allowed while the global and staging policies are retained.");
 var cases = new List<(string? Track, bool Allowed)>
 {
     ("release", true), (" RELEASE ", true), ("ReLeAsE", true), ("stg", false), ("dev", false),

@@ -2,5 +2,5 @@ namespace mom.PublicShell;
 
 public static class BuildInfo
 {
-    public const string Version = "5.0.0.8";
+    public const string Version = "5.0.0.9";
 }
