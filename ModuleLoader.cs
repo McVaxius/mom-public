@@ -16,6 +16,10 @@ internal sealed class ModuleLoader : IDisposable
     public IModule? Module => Volatile.Read(ref module);
     public bool Failed { get; private set; }
 
+    // The CN API 15 host adds this language to Dalamud's enum.
+    internal static bool IsChineseRuntime => typeof(IDalamudPluginInterface).Assembly
+        .GetType("Dalamud.Game.ClientLanguage")?.GetEnumNames().Contains("ChineseSimplified", StringComparer.Ordinal) == true;
+
     public void Load(IDalamudPluginInterface pluginInterface)
     {
         Dispose();
@@ -153,7 +157,8 @@ internal sealed class ModuleLoader : IDisposable
                     throw new FileLoadException("Embedded access dependency identity mismatch: " + name.FullName);
                 return dependency;
             }
-            if (name.Name is "FFXIVClientStructs" or "Dalamud")
+            var chineseLumina = name.Name == "Lumina" && IsChineseRuntime;
+            if (name.Name is "FFXIVClientStructs" or "Dalamud" || chineseLumina)
             {
                 // Share the running host's framework assemblies across compatible patch updates.
                 var hostAssembly = typeof(IDalamudPluginInterface).Assembly;
@@ -164,9 +169,12 @@ internal sealed class ModuleLoader : IDisposable
                 var dependency = hostContext.LoadFromAssemblyName(hostRequest);
                 var identity = dependency.GetName();
                 hostRequest.Version = identity.Version;
+                var compatibleVersion = chineseLumina
+                    ? identity.Version == name.Version || name.Version == new Version(7, 0, 0, 0) && identity.Version == new Version(0, 0, 0, 0)
+                    : name.Version == null || identity.Version != null && identity.Version >= name.Version;
                 if (hostRequest.FullName != identity.FullName ||
                     AssemblyLoadContext.GetLoadContext(dependency) != hostContext ||
-                    name.Version != null && (identity.Version == null || identity.Version < name.Version) ||
+                    !compatibleVersion ||
                     !string.Equals(Path.GetDirectoryName(dependency.Location),
                         Path.GetDirectoryName(hostAssembly.Location), StringComparison.OrdinalIgnoreCase))
                     throw new FileLoadException(name.Name + " does not match the running Dalamud host.");

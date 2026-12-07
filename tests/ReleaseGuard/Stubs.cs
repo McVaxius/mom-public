@@ -154,6 +154,7 @@ namespace mom.PublicShell
     internal sealed class ModuleLoader : IDisposable
     {
         private readonly State state = State.Current;
+        internal static bool IsChineseRuntime => false;
         public Module? Module { get; set; }
         public bool Failed { get; set; }
         public void Load(IDalamudPluginInterface pi)
