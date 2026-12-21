@@ -62,7 +62,7 @@ Pass `-p:ReleaseGuardLocalDev=true` to check the shared developer-host path.
 
 Keep the updated public mom host installed and enabled. In `/apm`, include `mom` in the plugin list and confirm publisher trust. Copy the direct private ZIP link and click APM's global **Check clipboard for updates** button. The package contains `mom.Access.dll` and `mom.json`; APM places both in the host's `tasks` directory. Open `/mom` after the update completes.
 
-The public host provides the access directory, validation and refresh IPC endpoints required by APM. The private plugin's **Check Updates** button uses APM's Automatic Updates option. Private versions advance independently of the public host version.
+The public host provides the access directory, validation and refresh IPC endpoints required by APM. The private plugin's **Check Updates** button uses APM's Automatic Updates option. The host requires a private access version at least as new as its own and opens the introduction with update instructions when an older build is installed.
 
 ## Build
 

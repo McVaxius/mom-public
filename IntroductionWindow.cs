@@ -121,6 +121,12 @@ internal sealed class IntroductionWindow : Window
         ImGui.EndGroup();
         ui.Appearance();
         ui.Paragraph("Public access host");
+        if (loader.OutdatedVersion is { } installed)
+        {
+            MaterialText.TextColored(UiStyle.Warning, ui.T("Private access update required"));
+            MaterialText.TextWrapped($"MOM {BuildInfo.Version} requires private access {BuildInfo.Version} or newer. You have {installed} installed.");
+            ui.Paragraph("Get the update from the MOM Discord channel and install it with Aethertek Plugin Manager (APM). Then click Refresh access.");
+        }
         ImGui.Separator();
         var columns = ImGui.GetContentRegionAvail().X >= (ui.Compact ? 780 : 1230) * scale ? 3 : 1;
         var width = (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X * (columns - 1)) / columns;
@@ -157,7 +163,7 @@ internal sealed class IntroductionWindow : Window
             using (ui.Font(ImGui.GetContentRegionAvail().X < 300 * scale ? UiFontRole.Caption : UiFontRole.Action))
                 if (UiStyle.NativeButton("Refresh access", ui.T("Refresh access"), new(-1, 0), true, MaterialIcon.Refresh)) refresh();
             ui.Paragraph("RefreshExplanation");
-            if (loader.Failed)
+            if (loader.Failed && loader.OutdatedVersion == null)
             {
                 ImGui.PushStyleColor(ImGuiCol.Text, UiStyle.Warning);
                 ui.Paragraph("Access needs attention");

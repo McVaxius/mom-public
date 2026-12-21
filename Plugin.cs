@@ -67,6 +67,7 @@ public sealed class Plugin : IDalamudPlugin
                 return;
             }
             loader.Load(PluginInterface);
+            if (loader.OutdatedVersion != null) publicWindow.IsOpen = true;
         }
         catch { Dispose(); throw; }
     }
@@ -88,6 +89,7 @@ public sealed class Plugin : IDalamudPlugin
         if (IsDisposed) return;
         if (!release.Allowed) { publicWindow.IsOpen = true; return; }
         loader.Load(PluginInterface);
+        if (loader.OutdatedVersion != null) publicWindow.IsOpen = true;
         if (release.Allowed && loader.Module is { } module) { publicWindow.IsOpen = false; module.OpenMainWindow(); }
     }
     private void Open() { if (IsDisposed) return; if (release.Allowed && loader.Module is { } module) module.OpenMainWindow(); else publicWindow.IsOpen = true; }
