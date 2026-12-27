@@ -10,8 +10,8 @@
     "DalamudApiLevel": 15,
     "RepoUrl": "https://github.com/McVaxius/mom-public",
     "IconUrl": "https://raw.githubusercontent.com/McVaxius/mom-public/main/icon.png",
-    "DownloadLinkInstall": "https://github.com/McVaxius/mom-public/releases/latest/download/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/McVaxius/mom-public/releases/latest/download/latest.zip",
+    "DownloadLinkInstall": "https://github.com/McVaxius/mom-public/releases/download/v5.1.0.2/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/McVaxius/mom-public/releases/download/v5.1.0.2/latest.zip",
     "DownloadLinkTesting": "https://github.com/McVaxius/mom-public/releases/latest/download/latest.zip",
     "Tags": [
       "mom",
