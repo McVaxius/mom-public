@@ -24,7 +24,10 @@
   <data name="Support on Ko-fi" xml:space="preserve"><value>在 Ko-fi 支持</value></data>
   <data name="SupportBoundary" xml:space="preserve"><value>支持有助于项目发展，但不会自动授予访问权限。</value></data>
   <data name="Already have an access download?" xml:space="preserve"><value>已有访问下载文件？</value></data>
-  <data name="InstallAccess" xml:space="preserve"><value>请保持公开插件已安装并启用。在 /apm 中将 mom 加入列表并信任发布者。复制访问 ZIP 的直接链接，点击全局剪贴板更新检查按钮。APM 会安装访问更新并重新加载 MOM。</value></data>
+  <data name="InstallAccess" xml:space="preserve"><value>请保持公开插件已安装并启用。
+在 /apm 中将 mom 加入列表并信任发布者。
+复制访问 ZIP 的直接链接。
+点击全局剪贴板更新检查按钮。APM 会安装访问更新并重新加载 MOM。</value></data>
   <data name="Refresh access" xml:space="preserve"><value>刷新访问</value></data>
   <data name="RefreshExplanation" xml:space="preserve"><value>检查并加载现有访问模块。</value></data>
   <data name="Access needs attention" xml:space="preserve"><value>访问需要处理</value></data>

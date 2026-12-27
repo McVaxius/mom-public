@@ -94,7 +94,6 @@ internal sealed class IntroductionWindow : Window
     private void DrawContent()
     {
         var scale = ImGui.GetIO().FontGlobalScale;
-        var root = ImGui.GetID("");
         ImGui.BeginGroup();
         var iconMin = ImGui.GetCursorScreenPos();
         var iconSize = new Vector2(ui.Compact ? 32 : 44) * scale;
@@ -120,7 +119,7 @@ internal sealed class IntroductionWindow : Window
         }
         ImGui.EndGroup();
         ui.Appearance();
-        ui.Paragraph("Public access host");
+        DrawAccessStatus();
         if (loader.OutdatedVersion is { } installed)
         {
             MaterialText.TextColored(UiStyle.Warning, ui.T("Private access update required"));
@@ -128,53 +127,82 @@ internal sealed class IntroductionWindow : Window
             ui.Paragraph("Get the update from the MOM Discord channel and install it with Aethertek Plugin Manager (APM). Then click Refresh access.");
         }
         ImGui.Separator();
-        var columns = ImGui.GetContentRegionAvail().X >= (ui.Compact ? 780 : 1230) * scale ? 3 : 1;
-        var width = (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X * (columns - 1)) / columns;
-        var height = MathF.Max((ui.Compact ? 390 : 646) * scale, ImGui.GetContentRegionAvail().Y - ImGui.GetFrameHeightWithSpacing() - 24 * scale);
-        Card("About", root, width, height, MaterialIcon.Group, () =>
+        var wide = ImGui.GetContentRegionAvail().X >= (ui.Compact ? 720 : 1000) * scale;
+        if (!ImGui.BeginTable("##MomPublicIntroductionColumns", wide ? 2 : 1,
+                ImGuiTableFlags.SizingStretchSame | ImGuiTableFlags.NoSavedSettings)) return;
+        try
         {
-            ui.Heading("Welcome to MOM");
+            ImGui.TableNextColumn();
+            DrawAccessInstructions();
+            if (!wide) ImGui.TableNextRow();
+            ImGui.TableSetColumnIndex(wide ? 1 : 0);
+            DrawAboutAndCommunity();
+        }
+        finally { ImGui.EndTable(); }
+    }
+
+    private void DrawAccessStatus()
+    {
+        var scale = ImGui.GetIO().FontGlobalScale;
+        var left = ImGui.GetCursorScreenPos();
+        var width = ImGui.GetContentRegionAvail().X;
+        var status = ui.T(loader.Failed ? "Access needs attention" : loader.Module != null ? "Active" : "No access module installed");
+        var refreshLabel = ui.T("Refresh access");
+        var actionWidth = MaterialText.Measure(refreshLabel).X + ImGui.GetFrameHeight() + 3 * ImGui.GetStyle().FramePadding.X;
+        var gap = ImGui.GetStyle().ItemSpacing.X;
+        ImGui.BeginGroup();
+        ui.Paragraph("Public access host");
+        ImGui.PushStyleColor(ImGuiCol.Text, loader.Failed ? UiStyle.Warning
+            : loader.Module != null ? UiStyle.Ready : MaterialTheme.Current.Colors.OnSurfaceVariant);
+        try { ui.Text(ui.T("Access status") + " ? " + status); }
+        finally { ImGui.PopStyleColor(); }
+        ImGui.EndGroup();
+        if (ImGui.GetItemRectMax().X + gap + actionWidth <= left.X + width && width >= 300 * scale)
+            ImGui.SameLine(0, Math.Max(gap, left.X + width - ImGui.GetItemRectMax().X - actionWidth));
+        if (UiStyle.NativeButton("Refresh access", refreshLabel,
+                new(Math.Min(actionWidth, ImGui.GetContentRegionAvail().X), 0), true, MaterialIcon.Refresh))
+            refresh();
+    }
+
+    private void DrawAccessInstructions()
+    {
+        Section("Already have an access download?", MaterialIcon.Download, () =>
+        {
+            var instructions = ui.T("InstallAccess").Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            for (var i = 0; i < instructions.Length; i++) ui.Text($"{i + 1}.  {instructions[i]}");
+            ImGui.Spacing();
+            using (ui.Font(UiFontRole.Caption)) ui.Paragraph("RefreshExplanation");
+            if (loader.Failed && loader.OutdatedVersion == null) ui.Paragraph("AccessFailure");
+        });
+    }
+
+    private void DrawAboutAndCommunity()
+    {
+        var scale = ImGui.GetIO().FontGlobalScale;
+        Section("Welcome to MOM", MaterialIcon.Group, () =>
+        {
             ui.Paragraph("Welcome");
             ImGui.Spacing(); ui.Paragraph("AccessBoundary");
             ImGui.Spacing(); ImGui.Separator();
             using (ui.Font(UiFontRole.Caption)) ui.Paragraph("CommunityCredit");
         });
-        if (columns > 1) ImGui.SameLine();
-        Card("Community", root, width, height, MaterialIcon.Chat, () =>
+        Section("Help and discussion", MaterialIcon.Chat, () =>
         {
-            ui.Heading("Help and discussion");
             ui.Paragraph("CommunityHelp");
             ImGui.Spacing();
-            using (ui.Font(ImGui.GetContentRegionAvail().X < 300 * scale ? UiFontRole.Caption : UiFontRole.Action))
+            using (ui.Font(UiFontRole.Caption))
             {
-                if (CommunityButton("Join Discord", ui.T("Join Discord"), new(-1, (ui.Compact ? 48 : 76) * scale), discord: true)) Util.OpenLink(DiscordUrl);
-                if (CommunityButton("Support on Ko-fi", ui.T("Support on Ko-fi"), new(-1, (ui.Compact ? 48 : 76) * scale), discord: false)) Util.OpenLink(SupportUrl);
+                if (CommunityButton("Join Discord", ui.T("Join Discord"), new(0, 34 * scale), discord: true)) Util.OpenLink(DiscordUrl);
+                var supportWidth = MaterialText.Measure(ui.T("Support on Ko-fi")).X + 2.4f * ImGui.GetFontSize()
+                    + 2 * ImGui.GetStyle().FramePadding.X;
+                var right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
+                if (ImGui.GetItemRectMax().X + ImGui.GetStyle().ItemSpacing.X + supportWidth <= right) ImGui.SameLine();
+                if (CommunityButton("Support on Ko-fi", ui.T("Support on Ko-fi"), new(0, 34 * scale), discord: false)) Util.OpenLink(SupportUrl);
             }
             ui.Paragraph("SupportBoundary");
             supportLog.Draw(supportPluginInterface, key => ui.T(key),
                 path => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = path, UseShellExecute = true }), ex => Plugin.Log.Error(ex, "Dalamud log export failed."), Plugin.CommandManager);
         });
-        if (columns > 1) ImGui.SameLine();
-        Card("Access", root, width, height, MaterialIcon.Download, () =>
-        {
-            ui.Heading("Already have an access download?");
-            ui.Paragraph("InstallAccess");
-            ImGui.Spacing();
-            using (ui.Font(ImGui.GetContentRegionAvail().X < 300 * scale ? UiFontRole.Caption : UiFontRole.Action))
-                if (UiStyle.NativeButton("Refresh access", ui.T("Refresh access"), new(-1, 0), true, MaterialIcon.Refresh)) refresh();
-            ui.Paragraph("RefreshExplanation");
-            if (loader.Failed && loader.OutdatedVersion == null)
-            {
-                ImGui.PushStyleColor(ImGuiCol.Text, UiStyle.Warning);
-                ui.Paragraph("Access needs attention");
-                ImGui.PopStyleColor();
-                ui.Paragraph("AccessFailure");
-            }
-        });
-        ImGui.Separator();
-        ImGui.PushStyleColor(ImGuiCol.Text, loader.Failed ? UiStyle.Warning : loader.Module != null ? UiStyle.Ready : MaterialTheme.Current.Colors.OnSurfaceVariant);
-        ui.Text(ui.T("Access status") + "  ·  " + ui.T(loader.Failed ? "Access needs attention" : loader.Module != null ? "Active" : "No access module installed"));
-        ImGui.PopStyleColor();
     }
     private static bool CommunityButton(string native, string visible, Vector2 size, bool discord)
     {
@@ -225,14 +253,26 @@ internal sealed class IntroductionWindow : Window
         MaterialLcars.Feedback(pressed);
         return pressed;
     }
-    private void Card(string id, uint root, float width, float height, MaterialIcon symbol, Action draw)
+    private void Section(string label, MaterialIcon symbol, Action draw)
     {
-        UiStyle.Panel(id, root, new(width, height), () =>
-        {
-            var pos = ImGui.GetCursorScreenPos();
-            MaterialIcons.Draw(symbol, pos, (ui.Compact ? 34 : 80) * ImGui.GetIO().FontGlobalScale, MaterialTheme.Current.Colors.Primary);
-            ImGui.Dummy(new Vector2((ui.Compact ? 40 : 92) * ImGui.GetIO().FontGlobalScale));
-            draw();
-        }, padding: ui.Compact ? 14 : 32, radius: ui.Compact ? 4 : 8);
+        var scale = MaterialTheme.Metrics.Scale;
+        var start = ImGui.GetCursorScreenPos();
+        var width = ImGui.GetContentRegionAvail().X;
+        ImGui.BeginGroup();
+        ImGui.Indent(10 * scale);
+        ImGui.Dummy(new Vector2(0, 4 * scale));
+        var heading = ImGui.GetCursorScreenPos();
+        MaterialIcons.Draw(symbol, heading, 20 * scale, MaterialTheme.Current.Colors.Primary);
+        ImGui.Dummy(new Vector2(20 * scale));
+        ImGui.SameLine();
+        ui.Heading(label);
+        ImGui.Spacing();
+        draw();
+        ImGui.Dummy(new Vector2(0, 4 * scale));
+        ImGui.Unindent(10 * scale);
+        ImGui.EndGroup();
+        ImGui.GetWindowDrawList().AddRect(start, new Vector2(start.X + width, ImGui.GetItemRectMax().Y),
+            MaterialCanvas.Color(MaterialTheme.Current.Colors.OutlineVariant), 6 * scale);
+        ImGui.Spacing();
     }
 }

@@ -73,7 +73,10 @@
     <value>पहले से एक्सेस डाउनलोड है?</value>
   </data>
   <data name="InstallAccess" xml:space="preserve">
-    <value>इस सार्वजनिक प्लगइन को इंस्टॉल और चालू रखें। /apm में mom को प्लगइन सूची में शामिल करें और प्रकाशक पर भरोसा करें। सीधा एक्सेस ZIP लिंक कॉपी करें, फिर वैश्विक Check clipboard for updates बटन क्लिक करें। APM एक्सेस अपडेट इंस्टॉल करके MOM फिर लोड करता है।</value>
+    <value>इस सार्वजनिक प्लगइन को इंस्टॉल और चालू रखें।
+/apm में mom को प्लगइन सूची में शामिल करें और प्रकाशक पर भरोसा करें।
+सीधा एक्सेस ZIP लिंक कॉपी करें।
+वैश्विक Check clipboard for updates बटन क्लिक करें। APM एक्सेस अपडेट इंस्टॉल करके MOM फिर लोड करता है।</value>
   </data>
   <data name="Refresh access" xml:space="preserve">
     <value>एक्सेस ताज़ा करें</value>

@@ -24,7 +24,10 @@
   <data name="Support on Ko-fi" xml:space="preserve"><value>Support on Ko-fi</value></data>
   <data name="SupportBoundary" xml:space="preserve"><value>Support helps the project and does not automatically grant access.</value></data>
   <data name="Already have an access download?" xml:space="preserve"><value>Already have an access download?</value></data>
-  <data name="InstallAccess" xml:space="preserve"><value>Keep this public plugin installed and enabled. In /apm, include mom in the plugin list and trust the publisher. Copy the direct access ZIP link, then click the global Check clipboard for updates button. APM installs the access update and reloads MOM.</value></data>
+  <data name="InstallAccess" xml:space="preserve"><value>Keep this public plugin installed and enabled.
+In /apm, include mom in the plugin list and trust the publisher.
+Copy the direct access ZIP link.
+Click the global Check clipboard for updates button. APM installs the access update and reloads MOM.</value></data>
   <data name="Refresh access" xml:space="preserve"><value>Refresh access</value></data>
   <data name="RefreshExplanation" xml:space="preserve"><value>This checks for and loads your existing access module.</value></data>
   <data name="Access needs attention" xml:space="preserve"><value>Access needs attention</value></data>

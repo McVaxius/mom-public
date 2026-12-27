@@ -24,7 +24,10 @@
   <data name="Support on Ko-fi" xml:space="preserve"><value>Apoyar en Ko-fi</value></data>
   <data name="SupportBoundary" xml:space="preserve"><value>El apoyo ayuda al proyecto y no concede acceso automáticamente.</value></data>
   <data name="Already have an access download?" xml:space="preserve"><value>¿Ya tienes una descarga de acceso?</value></data>
-  <data name="InstallAccess" xml:space="preserve"><value>Mantén este plugin público instalado y activado. En /apm, incluye mom en la lista y confía en el editor. Copia el enlace ZIP de acceso directo y pulsa el botón global para buscar actualizaciones en el portapapeles. APM instala el acceso y recarga MOM.</value></data>
+  <data name="InstallAccess" xml:space="preserve"><value>Mantén este plugin público instalado y activado.
+En /apm, incluye mom en la lista y confía en el editor.
+Copia el enlace ZIP de acceso directo.
+Pulsa el botón global para buscar actualizaciones en el portapapeles. APM instala el acceso y recarga MOM.</value></data>
   <data name="Refresh access" xml:space="preserve"><value>Actualizar acceso</value></data>
   <data name="RefreshExplanation" xml:space="preserve"><value>Esto comprueba y carga tu módulo de acceso existente.</value></data>
   <data name="Access needs attention" xml:space="preserve"><value>El acceso requiere atención</value></data>

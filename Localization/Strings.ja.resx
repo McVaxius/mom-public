@@ -24,7 +24,10 @@
   <data name="Support on Ko-fi" xml:space="preserve"><value>Ko-fiで支援</value></data>
   <data name="SupportBoundary" xml:space="preserve"><value>支援はプロジェクトに役立ちますが、アクセスを自動的に付与するものではありません。</value></data>
   <data name="Already have an access download?" xml:space="preserve"><value>アクセス用ファイルをお持ちですか？</value></data>
-  <data name="InstallAccess" xml:space="preserve"><value>この公開プラグインをインストールして有効にしておきます。/apmでmomを一覧に含め、発行者を信頼します。アクセスZIPの直接リンクをコピーし、全体のクリップボード更新確認ボタンを押します。APMがアクセスを更新してMOMを再読み込みします。</value></data>
+  <data name="InstallAccess" xml:space="preserve"><value>この公開プラグインをインストールして有効にしておきます。
+/apmでmomを一覧に含め、発行者を信頼します。
+アクセスZIPの直接リンクをコピーします。
+全体のクリップボード更新確認ボタンを押します。APMがアクセスを更新してMOMを再読み込みします。</value></data>
   <data name="Refresh access" xml:space="preserve"><value>アクセスを再確認</value></data>
   <data name="RefreshExplanation" xml:space="preserve"><value>既存のアクセスモジュールを確認して読み込みます。</value></data>
   <data name="Access needs attention" xml:space="preserve"><value>アクセスの確認が必要です</value></data>
