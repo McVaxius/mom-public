@@ -31,6 +31,9 @@ Premi il pulsante globale di verifica degli aggiornamenti dagli appunti. APM ins
   <data name="Refresh access" xml:space="preserve"><value>Aggiorna accesso</value></data>
   <data name="RefreshExplanation" xml:space="preserve"><value>Verifica e carica il modulo di accesso già presente.</value></data>
   <data name="Access needs attention" xml:space="preserve"><value>L'accesso richiede attenzione</value></data>
+  <data name="Private access update required" xml:space="preserve"><value>Aggiornamento richiesto per l’accesso privato</value></data>
+  <data name="AccessVersionRequirement" xml:space="preserve"><value>MOM {0} richiede la versione {0} o successiva del modulo di accesso privato. La versione installata è la {1}.</value></data>
+  <data name="AccessUpdateInstructions" xml:space="preserve"><value>Scarica l’aggiornamento dal canale Discord di MOM e installalo con Aethertek Plugin Manager (APM). Poi fai clic su «{0}».</value></data>
   <data name="AccessFailure" xml:space="preserve"><value>Impossibile attivare l'accesso. Controlla il registro Dalamud o contatta l'editore per un aggiornamento compatibile.</value></data>
   <data name="Access status" xml:space="preserve"><value>Stato accesso</value></data>
   <data name="Active" xml:space="preserve"><value>Attivo</value></data>

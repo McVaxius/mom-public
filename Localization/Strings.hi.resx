@@ -87,6 +87,9 @@
   <data name="Access needs attention" xml:space="preserve">
     <value>एक्सेस पर ध्यान दें</value>
   </data>
+  <data name="Private access update required" xml:space="preserve"><value>निजी एक्सेस का अपडेट ज़रूरी है</value></data>
+  <data name="AccessVersionRequirement" xml:space="preserve"><value>MOM {0} के लिए निजी एक्सेस मॉड्यूल का संस्करण {0} या उससे नया चाहिए। अभी संस्करण {1} इंस्टॉल है।</value></data>
+  <data name="AccessUpdateInstructions" xml:space="preserve"><value>MOM के Discord चैनल से अपडेट डाउनलोड करें और Aethertek Plugin Manager (APM) से इंस्टॉल करें। फिर “{0}” पर क्लिक करें।</value></data>
   <data name="AccessFailure" xml:space="preserve">
     <value>एक्सेस सक्रिय नहीं हो सका। Dalamud लॉग देखें या संगत अपडेट के लिए प्रकाशक से संपर्क करें।</value>
   </data>

@@ -31,6 +31,9 @@ Cliquez sur le bouton global de recherche de mises à jour dans le presse-papier
   <data name="Refresh access" xml:space="preserve"><value>Actualiser l'accès</value></data>
   <data name="RefreshExplanation" xml:space="preserve"><value>Ce bouton recherche et charge votre module d'accès existant.</value></data>
   <data name="Access needs attention" xml:space="preserve"><value>L'accès nécessite une intervention</value></data>
+  <data name="Private access update required" xml:space="preserve"><value>Mise à jour de l’accès privé requise</value></data>
+  <data name="AccessVersionRequirement" xml:space="preserve"><value>MOM {0} nécessite la version {0} ou une version ultérieure du module d’accès privé. La version {1} est installée.</value></data>
+  <data name="AccessUpdateInstructions" xml:space="preserve"><value>Téléchargez la mise à jour depuis le salon Discord de MOM et installez-la avec Aethertek Plugin Manager (APM). Cliquez ensuite sur « {0} ».</value></data>
   <data name="AccessFailure" xml:space="preserve"><value>Impossible d'activer l'accès. Consultez le journal Dalamud ou demandez une mise à jour compatible à l'éditeur.</value></data>
   <data name="Access status" xml:space="preserve"><value>État de l'accès</value></data>
   <data name="Active" xml:space="preserve"><value>Actif</value></data>

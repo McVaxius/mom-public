@@ -123,8 +123,8 @@ internal sealed class IntroductionWindow : Window
         if (loader.OutdatedVersion is { } installed)
         {
             MaterialText.TextColored(UiStyle.Warning, ui.T("Private access update required"));
-            MaterialText.TextWrapped($"MOM {BuildInfo.Version} requires private access {BuildInfo.Version} or newer. You have {installed} installed.");
-            ui.Paragraph("Get the update from the MOM Discord channel and install it with Aethertek Plugin Manager (APM). Then click Refresh access.");
+            MaterialText.TextWrapped(string.Format(ui.T("AccessVersionRequirement"), BuildInfo.Version, installed));
+            ui.Text(string.Format(ui.T("AccessUpdateInstructions"), ui.T("Refresh access")));
         }
         ImGui.Separator();
         var wide = ImGui.GetContentRegionAvail().X >= (ui.Compact ? 720 : 1000) * scale;
